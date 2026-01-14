@@ -45,7 +45,7 @@ public:
 	int Compare(Version& other);
 	char* GetVersionStr() { return VersionStr; }
 	char* GetRegPath() { return RegPath; }
-	void SetRegPath(char *regPath) { strcpy(RegPath, regPath); }
+	void SetRegPath(char *regPath) { strcpy_s(RegPath, MAX_PATH, regPath); }
 
 private:
 	bool Parsed;
@@ -57,7 +57,7 @@ private:
 // VM utilities
 struct VM {
 	static char* FindJavaVMLibrary(dictionary *ini);
-	static void ExtractSpecificVMArgs(dictionary* ini, TCHAR** args, UINT& count);
+	static void ExtractSpecificVMArgs(dictionary* ini, TCHAR*** args, UINT& count);
 	static char* GetJavaVMLibrary(LPSTR version, LPSTR min, LPSTR max);
 	static void LoadRuntimeLibrary(TCHAR* libPath);
 	static int StartJavaVM(TCHAR* libPath, TCHAR* vmArgs[], HINSTANCE hInstance);

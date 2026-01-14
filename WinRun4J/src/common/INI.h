@@ -13,7 +13,6 @@
 
 #include "Runtime.h"
 #include "Dictionary.h"
-#include <jni.h>
 
 // Internal keys
 #define MODULE_NAME "WinRun4J:module.name"
@@ -35,7 +34,7 @@
 class INI
 {
 public:
-	static void GetNumberedKeysFromIni(dictionary* ini, TCHAR* keyName, TCHAR** entries, UINT& index, UINT max = 10);
+	static void GetNumberedKeysFromIni(dictionary* ini, const TCHAR* keyName, TCHAR*** entries, UINT& index);
 	static UINT GetNumberedKeysMax(dictionary* ini, TCHAR* keyName);
 	static void SetNumberedKeys(dictionary* ini, TCHAR* keyName, TCHAR** entries, UINT count); 
 	static dictionary* LoadIniFile(HINSTANCE hInstance);
